@@ -1,178 +1,148 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dulce Capricho | Repostería</title>
-  <link rel="stylesheet" href="estilos.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Capricho | Repostería</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff0f4;color:#5a2a3a}
+header{background:linear-gradient(#ffc7da,#ff9ebf);text-align:center;padding:20px 10px 15px}
+header img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid white}
+header h1{font-size:30px;margin-top:5px}
+header p{margin:3px 0 12px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+nav a,nav button{background:white;color:#5a2a3a;text-decoration:none;padding:7px 14px;border-radius:20px;font-size:14px;font-weight:bold;border:none;cursor:pointer}
+.inicio{text-align:center;padding:25px 15px;background:#ffeef3}
+.inicio h2{color:#b8325a;margin-bottom:8px}
+.btn-rosa{background:#8a5a2b!important;color:white!important;padding:11px 22px!important;border-radius:20px;font-size:15px;text-decoration:none;display:inline-block}
+.catalogo{padding:20px 10px;text-align:center}
+.catalogo h2{color:#b8325a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:130px;object-fit:cover}
+.card h3{font-size:15px;margin:8px 5px 2px}
+.precio{font-weight:bold;margin:4px 0 8px}
+.btn-agregar{background:#d94f6a;color:white;border:none;width:90%;padding:8px;border-radius:20px;margin-bottom:10px;font-weight:bold;cursor:pointer}
+.btn-agregar.agregado{background:#8a5a2b}
+.nosotros{padding:20px 15px;text-align:center;background:#fff8f0}
+.nosotros h2{margin:12px 0 6px;color:#b8325a}
+.carrito-sec{background:white;padding:20px 15px;text-align:center}
+.carrito-sec h2{color:#b8325a}
+.item-carrito{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;text-align:left}
+.controles{display:flex;align-items:center;gap:7px}
+.controles button{width:28px;height:28px;border:1px solid #ccc;background:white;border-radius:6px;cursor:pointer;font-weight:bold}
+.total{font-weight:bold;font-size:19px;margin:12px 0}
+.btn-vaciar{background:#999;color:white;border:none;padding:10px 18px;border-radius:20px;margin:5px;cursor:pointer}
+.btn-whatsapp{background:#25d366;color:white;border:none;padding:11px 22px;border-radius:20px;font-weight:bold;cursor:pointer;margin:5px}
+.contacto{padding:20px 15px;text-align:center;background:#ffeef3}
+.contacto h2{color:#b8325a;margin-bottom:10px}
+.btn-mapa{background:#25d366;color:white;border:none;padding:11px 25px;border-radius:8px;font-weight:bold;margin:10px 0;cursor:pointer}
+.btn-tiktok{background:#333;color:white;border:none;padding:10px 25px;border-radius:8px;margin:5px;cursor:pointer;width:90%}
+</style>
 </head>
-
 <body>
 
 <header>
-  <img src="logo.jpg" alt="Logo Dulce Capricho" class="logo">
-
-  <h1>Dulce Capricho</h1>
-  <p>Repostería - Endulza tu vida</p>
-
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#catalogo">Catálogo</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#carrito">Mi carrito 🛒</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<img src="logo.jpg" alt="Logo Dulce Capricho">
+<h1>Dulce Capricho</h1>
+<p>Repostería - Endulza tu vida</p>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#catalogo">Catálogo</a>
+<a href="#nosotros">Nosotros</a>
+<button onclick="irCarrito()">Mi carrito 🛒 <span id="contador">0</span></button>
+<a href="#contacto">Contacto</a>
+</nav>
 </header>
 
-
-
 <section id="inicio" class="inicio">
-
-  <h2>¡Bienvenidos a Dulce Capricho!</h2>
-
-  <p>
-    Descubre nuestros deliciosos postres caseros,
-    preparados con amor, dedicación .
-  </p>
-
-  <a href="#catalogo" class="boton">
-    Ver nuestros postres
-  </a>
-
+<h2>¡Bienvenidos a Dulce Capricho!</h2>
+<p>Descubre nuestros deliciosos postres caseros,<br>preparados con amor, dedicación.</p><br>
+<a href="#catalogo" class="btn-rosa">Ver nuestros postres</a>
 </section>
 
-
-
-<section id="catalogo">
-
-  <h2>🍰 Nuestro Catálogo</h2>
-
-  <p class="subtitulo">
-    Delicias caseras para disfrutar y compartir.
-  </p>
-
-  <div id="productos" class="productos"></div>
-
+<section id="catalogo" class="catalogo">
+<h2>🧁 Nuestro Catálogo</h2>
+<p>Delicias caseras para disfrutar y compartir.</p>
+<div class="grid">
+<div class="card"><img src="helado-leche.jpg" alt="Heladito de leche"><h3>Heladito de leche</h3><p class="precio">1 Bs</p><button class="btn-agregar" onclick="agregar(this,'Heladito de leche',1)">Agregar al carrito</button></div>
+<div class="card"><img src="helado-chocolate.jpg" alt="Heladito de chocolate"><h3>Heladito de chocolate</h3><p class="precio">2 Bs</p><button class="btn-agregar" onclick="agregar(this,'Heladito de chocolate',2)">Agregar al carrito</button></div>
+<div class="card"><img src="arroz-leche.jpg" alt="Arroz con leche"><h3>Arroz con leche</h3><p class="precio">3 Bs</p><button class="btn-agregar" onclick="agregar(this,'Arroz con leche',3)">Agregar al carrito</button></div>
+<div class="card"><img src="flan.jpg" alt="Flan"><h3>Flan</h3><p class="precio">3 Bs</p><button class="btn-agregar" onclick="agregar(this,'Flan',3)">Agregar al carrito</button></div>
+<div class="card"><img src="budin.jpg" alt="Budín"><h3>Budín</h3><p class="precio">3 Bs</p><button class="btn-agregar" onclick="agregar(this,'Budín',3)">Agregar al carrito</button></div>
+<div class="card"><img src="gelatina.jpg" alt="Gelatina"><h3>Gelatina</h3><p class="precio">3 Bs</p><button class="btn-agregar" onclick="agregar(this,'Gelatina',3)">Agregar al carrito</button></div>
+</div>
 </section>
-
-
 
 <section id="nosotros" class="nosotros">
-
-  <h2> Nosotros</h2>
-
-  <h3>Bienvenidos a Dulce Capricho</h3>
-
-  <p>
-    Somos un emprendimiento familiar dedicado a la
-    elaboración y venta de postres caseros, preparados
-    de manera artesanal.
-  </p>
-
-  <p>
-    Nuestro propósito es ofrecer productos deliciosos
-    y de calidad, brindando a nuestros clientes una
-    experiencia dulce y especial en cada compra.
-  </p>
-
-  <p>
-    En Dulce Capricho encontrarás heladitos de leche,
-    heladitos de chocolate, arroz con leche, flan,
-    budín y gelatina.
-  </p>
-
-  <h3>Nuestra misión</h3>
-
-  <p>
-    Ofrecer postres caseros deliciosos y accesibles,
-    satisfaciendo los gustos de nuestros clientes
-    mediante una atención amable y productos de calidad.
-  </p>
-
-  <h3>Nuestra visión</h3>
-
-  <p>
-    Ser un emprendimiento reconocido en nuestra ciudad
-    por el sabor, la calidad y la dedicación en cada
-    uno de nuestros postres.
-  </p>
-
-  <p class="frase">
-    "Endulza tu vida con Dulce Capricho" 💗
-  </p>
-
+<h2>Nosotros</h2>
+<p>Somos un emprendimiento familiar dedicado a la repostería artesanal, con productos hechos con amor.</p>
+<h2>Nuestra misión</h2>
+<p>Ofrecer postres caseros deliciosos y accesibles, satisfaciendo los gustos de nuestros clientes mediante una atención amable y productos de calidad.</p>
+<h2>Nuestra visión</h2>
+<p>Ser un emprendimiento reconocido en nuestra ciudad por el sabor, la calidad y la dedicación en cada uno de nuestros postres.</p>
+<h2>Nuestro propósito</h2>
+<p>En Dulce Capricho encontrarás heladitos de leche, heladitos de chocolate, arroz con leche, flan, budín y gelatina, preparados de manera artesanal.</p>
 </section>
 
-
-
-<section id="carrito">
-
-  <h2>🛒 Mi carrito de compras</h2>
-
-  <div id="lista-carrito">
-    Tu carrito está vacío.
-  </div>
-
-  <h3 class="total">
-    Total: <span id="total">0</span> Bs
-  </h3>
-
-  <button onclick="vaciarCarrito()">
-    Vaciar carrito
-  </button>
-
-  7
-
+<section id="carrito" class="carrito-sec">
+<h2>🛒 Mi carrito de compras</h2>
+<div id="lista-carrito"><p>Tu carrito está vacío</p></div>
+<div class="total">Total: <span id="total">0 Bs</span></div>
+<button class="btn-vaciar" onclick="vaciar()">Vaciar carrito</button>
+<button class="btn-whatsapp" onclick="pedirWhatsApp()">Pedir por WhatsApp</button>
 </section>
-
-
 
 <section id="contacto" class="contacto">
-
-  <h2>📞 Contáctanos</h2>
-
-  <p>📍 Trinidad - Beni, Bolivia</p>
-
-  <p>📱 74767335</p>
-
-  <p>📱 73963569</p>
-
-  <p>
-    Gracias por preferir a nuestra reposteria Dulce Capricho.
-  </p>
-<!-- NUEVA SECCION UBICACION -->
-<section id="ubicacion" style="background:white; margin:20px auto; padding:20px; border-radius:12px; max-width:900px; text-align:center;">
-  <h2>Nuestra Ubicación</h2>
-  <p>📍 <b>Trinidad - Av. 6 de Agosto</b><br>Barrio El Recreo</p>
-  <p>Te esperamos en Dulce Capricho 🍰</p>
-  <a href="https://www.google.com/maps/search/?api=1&query=Barrio+El+Recreo+Trinidad+Beni+Bolivia" target="_blank" style="display:block; margin:10px auto; padding:12px; max-width:300px; background:#4CAF50; color:white; text-decoration:none; font-weight:bold; border-radius:10px;">📍 Cómo llegar</a>
-</section>
-<!-- CIERRA UBICACION -->
-</section>
-<!-- SECCION REDES SOCIALES -->
-<section id="redes" style="background:white; margin:20px auto; padding:20px; border-radius:12px; max-width:900px; text-align:center;">
-  <h2>Síguenos en nuestras redes sociales</h2>
-  <p>Dulce Capricho</p>
-
-  <a href="https://www.tiktok.com/@dulce.capricho100?_r=1&_t=ZS-9BkDqZOWT8G" target="_blank" style="display:block; margin:10px auto; padding:12px; max-width:300px; background:#000; color:white; text-decoration:none; font-weight:bold; border-radius:10px;">TikTok</a>
-
-  <a href="https://www.facebook.com/share/1FdHLWjLy3/" target="_blank" style="display:block; margin:10px auto; padding:12px; max-width:300px; background:#1877F2; color:white; text-decoration:none; font-weight:bold; border-radius:10px;">Facebook</a>
-
-  <a href="https://www.instagram.com/dulce.capricho.tdd?avpt=ajlwb3J0YmY0cmdv" target="_blank" style="display:block; margin:10px auto; padding:12px; max-width:300px; background:#E1306C; color:white; text-decoration:none; font-weight:bold; border-radius:10px;">Instagram</a>
+<h2>📞 Contáctanos</h2>
+<p>📍 Trinidad - Beni, Bolivia<br>📱 74767335<br>📱 73963569</p><br>
+<p>Gracias por preferir a nuestra repostería Dulce Capricho</p>
+<h2 style="margin-top:15px">Nuestra Ubicación</h2>
+<p>📍 Trinidad - Av. 6 de Agosto<br>Barrio El Recreo</p>
+<p>Te esperamos en Dulce Capricho 🧁</p>
+<button class="btn-mapa" onclick="window.open('https://maps.google.com/?q=Trinidad+Av+6+de+Agosto+Barrio+El+Recreo','_blank')">Cómo llegar</button>
+<h2 style="margin-top:10px">Síguenos en nuestras redes sociales</h2>
+<p>Dulce Capricho</p>
+<button class="btn-tiktok">TikTok</button>
 </section>
 
-
-<footer>
-
-  <h3>Dulce Capricho Repostería</h3>
-
-  <p>Endulza tu vida 💗</p>
-
-  
-
-</footer>
-
-<script src="script.js"></script>
-
+<script>
+let carrito = {};
+function agregar(boton, nombre, precio){
+if(carrito[nombre]){ carrito[nombre].cantidad++; }
+else{ carrito[nombre] = {precio: precio, cantidad: 1}; }
+boton.textContent = "Agregado ✓";
+boton.classList.add("agregado");
+setTimeout(()=>{ boton.textContent = "Agregar al carrito"; boton.classList.remove("agregado"); }, 1200);
+actualizarCarrito();
+}
+function actualizarCarrito(){
+let lista = document.getElementById("lista-carrito");
+let total = 0; let cantTotal = 0;
+lista.innerHTML = "";
+for(let n in carrito){
+let it = carrito[n];
+total += it.precio * it.cantidad;
+cantTotal += it.cantidad;
+lista.innerHTML += `<div class="item-carrito"><div><b>${n}</b><br><small>${it.precio} Bs c/u</small></div><div class="controles"><button onclick="cambiar('${n}',-1)">-</button><span>${it.cantidad}</span><button onclick="cambiar('${n}',1)">+</button><button onclick="eliminar('${n}')">🗑️</button></div><b>${it.precio * it.cantidad} Bs</b></div>`;
+}
+if(cantTotal === 0) lista.innerHTML = "<p>Tu carrito está vacío</p>";
+document.getElementById("contador").textContent = cantTotal;
+document.getElementById("total").textContent = total + " Bs";
+}
+function cambiar(n,c){ carrito[n].cantidad += c; if(carrito[n].cantidad <= 0) delete carrito[n]; actualizarCarrito(); }
+function eliminar(n){ delete carrito[n]; actualizarCarrito(); }
+function vaciar(){ carrito = {}; actualizarCarrito(); }
+function irCarrito(){ document.getElementById("carrito").scrollIntoView({behavior:"smooth"}); }
+function pedirWhatsApp(){
+if(Object.keys(carrito).length === 0){ alert("Tu carrito está vacío"); return; }
+let msg = "¡Hola! Quiero hacer el siguiente pedido en Dulce Capricho:\n\n";
+for(let n in carrito){ let it = carrito[n]; msg += `• ${n} x${it.cantidad} = ${it.precio * it.cantidad} Bs\n`; }
+msg += `\nTotal: ${document.getElementById("total").textContent}`;
+window.open(`https://wa.me/59174767335?text=${encodeURIComponent(msg)}`, "_blank");
+}
+actualizarCarrito();
+</script>
 </body>
 </html>
