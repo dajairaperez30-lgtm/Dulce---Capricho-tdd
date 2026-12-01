@@ -16,7 +16,7 @@
     <a href="#inicio">Inicio</a>
     <a href="#catalogo">Catálogo</a>
     <a href="#nosotros">Nosotros</a>
-    <a href="#carrito">Mi carrito 🛒</a>
+    <a href="#carrito">Mi carrito 🛒 <span id="contador">0</span></a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -24,34 +24,76 @@
 <section id="inicio" class="inicio">
   <h2>¡Bienvenidos a Dulce Capricho!</h2>
   <p>Descubre nuestros deliciosos postres caseros, preparados con amor, dedicación.</p>
-  <a href="#catalogo" class="boton">Ver nuestros postres</a>
+  <a href="#catalogo">Ver nuestros postres</a>
 </section>
 
 <section id="catalogo">
-  <h2>🍰 Nuestro Catálogo</h2>
-  <p class="subtitulo">Delicias caseras para disfrutar y compartir.</p>
-  <div id="productos" class="productos"></div>
+  <h2>🧁 Nuestro Catálogo</h2>
+  <p>Delicias caseras para disfrutar y compartir.</p>
+  <div class="catalogo">
+    <div class="prod">
+      <img src="heladito-leche.jpg" alt="Heladito de leche">
+      <h3>Heladito de leche</h3>
+      <p>1 Bs</p>
+      <button onclick="agregar('Heladito de leche',1)">Agregar al carrito</button>
+    </div>
+    <div class="prod">
+      <img src="heladito-chocolate.jpg" alt="Heladito de chocolate">
+      <h3>Heladito de chocolate</h3>
+      <p>2 Bs</p>
+      <button onclick="agregar('Heladito de chocolate',2)">Agregar al carrito</button>
+    </div>
+    <div class="prod">
+      <img src="arroz-leche.jpg" alt="Arroz con leche">
+      <h3>Arroz con leche</h3>
+      <p>3 Bs</p>
+      <button onclick="agregar('Arroz con leche',3)">Agregar al carrito</button>
+    </div>
+    <div class="prod">
+      <img src="flan.jpg" alt="Flan">
+      <h3>Flan</h3>
+      <p>3 Bs</p>
+      <button onclick="agregar('Flan',3)">Agregar al carrito</button>
+    </div>
+    <div class="prod">
+      <img src="budin.jpg" alt="Budín">
+      <h3>Budín</h3>
+      <p>3 Bs</p>
+      <button onclick="agregar('Budín',3)">Agregar al carrito</button>
+    </div>
+    <div class="prod">
+      <img src="gelatina.jpg" alt="Gelatina">
+      <h3>Gelatina</h3>
+      <p>3 Bs</p>
+      <button onclick="agregar('Gelatina',3)">Agregar al carrito</button>
+    </div>
+  </div>
 </section>
 
-<section id="nosotros" class="nosotros">
+<section id="nosotros">
   <h2>Nosotros</h2>
-  <h3>Bienvenidos a Dulce Capricho</h3>
-  <p>Somos un emprendimiento familiar dedicado a la elaboración y venta de postres caseros, preparados de manera artesanal.</p>
+  <p>Somos un emprendimiento familiar dedicado a la elaboración de postres caseros, preparados de manera artesanal.</p>
   <p>Nuestro propósito es ofrecer productos deliciosos y de calidad, brindando a nuestros clientes una experiencia dulce y especial en cada compra.</p>
-  <p>En Dulce Capricho encontrarás heladitos de leche, heladitos de chocolate, arroz con leche, flan, budín y gelatina.</p>
+  <p>En Dulce Capricho encontrarás heladitos de leche, heladitos de chocolate, flan, budín, arroz con leche y gelatina.</p>
   <h3>Nuestra misión</h3>
   <p>Ofrecer postres caseros deliciosos y accesibles, satisfaciendo los gustos de nuestros clientes mediante una atención amable y productos de calidad.</p>
   <h3>Nuestra visión</h3>
   <p>Ser un emprendimiento reconocido en nuestra ciudad por el sabor, la calidad y la dedicación en cada uno de nuestros postres.</p>
-  <p class="frase">"Endulza tu vida con Dulce Capricho" 💗</p>
 </section>
 
 <section id="carrito">
   <h2>🛒 Mi carrito de compras</h2>
-  <div id="lista-carrito">Tu carrito está vacío.</div>
-  <h3 class="total">Total: <span id="total">0</span> Bs</h3>
-  <button onclick="vaciarCarrito()">Vaciar carrito</button>
-  <button onclick="hacerPedido()">Hacer pedido por WhatsApp</button>
+  <div id="lista-carrito"><p>Tu carrito está vacío</p></div>
+  <p><b>Total: <span id="total">0</span> Bs</b></p>
+  <button onclick="vaciar()">Vaciar carrito</button>
+</section>
+
+<section id="contacto">
+  <h2>📞 Contáctanos</h2>
+  <p>📍 Trinidad - Beni, Bolivia</p>
+  <p>📱 74767335</p>
+  <p>📱 73963569</p>
+  <p>Gracias por preferir a nuestra repostería Dulce Capricho.</p>
 </section>
 
 <section id="ubicacion">
@@ -60,14 +102,6 @@
   <p>Barrio El Recreo</p>
   <p>Te esperamos en Dulce Capricho 🧁</p>
   <a href="https://www.google.com/maps/search/?api=1&query=Av.+6+de+Agosto+Barrio+El+Recreo+Trinidad+Beni" target="_blank">Cómo llegar</a>
-</section>
-
-<section id="contacto" class="contacto">
-  <h2>📞 Contáctanos</h2>
-  <p>📍 Trinidad - Beni, Bolivia</p>
-  <p>📱 74767335</p>
-  <p>📱 73963569</p>
-  <p>Gracias por preferir a nuestra reposteria Dulce Capricho.</p>
 </section>
 
 <section id="redes">
@@ -79,10 +113,26 @@
 </section>
 
 <footer>
-  <h3>Dulce Capricho Repostería</h3>
-  <p>Endulza tu vida 💗</p>
+  <p>Dulce Capricho - Trinidad, Beni, Bolivia</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+let carrito = [];
+let total = 0;
+function agregar(nombre, precio){
+  carrito.push({nombre, precio});
+  total += precio;
+  document.getElementById('contador').textContent = carrito.length;
+  document.getElementById('total').textContent = total;
+  document.getElementById('lista-carrito').innerHTML = carrito.map(p => '<p>' + p.nombre + ' - ' + p.precio + ' Bs</p>').join('');
+}
+function vaciar(){
+  carrito = []; total = 0;
+  document.getElementById('contador').textContent = 0;
+  document.getElementById('total').textContent = 0;
+  document.getElementById('lista-carrito').innerHTML = '<p>Tu carrito está vacío</p>';
+}
+</script>
+
 </body>
 </html>
