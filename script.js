@@ -1,253 +1,69 @@
-// PRODUCTOS DE DULCE CAPRICHO
-
 const productos = [
-
-  {
-    nombre: "Heladito de leche",
-    precio: 1,
-    imagen: "heladito-leche.jpg"
-  },
-
-  {
-    nombre: "Heladito de chocolate",
-    precio: 2,
-    imagen: "heladito-chocolate.jpg"
-  },
-
-  {
-    nombre: "Arroz con leche",
-    precio: 3,
-    imagen: "arroz-leche.jpg"
-  },
-
-  {
-    nombre: "Flan",
-    precio: 3,
-    imagen: "flan.jpg"
-  },
-
-  {
-    nombre: "Budin",
-    precio: 3,
-    imagen: "Budin.jpg"
-  },
-
-  {
-    nombre: "Gelatina",
-    precio: 3,
-    imagen: "gelatina.jpg"
-  }
-
+  { nombre: "Heladito de Leche", precio: 1, imagen: "heladito-leche.jpg" },
+  { nombre: "Heladito de Chocolate", precio: 2, imagen: "heladito-chocolate.jpg" },
+  { nombre: "Arroz con Leche", precio: 3, imagen: "arroz-leche.jpg" },
+  { nombre: "Flan", precio: 3, imagen: "flan.jpg" },
+  { nombre: "Budín", precio: 3, imagen: "Budin.jpg" },
+  { nombre: "Gelatina", precio: 3, imagen: "gelatina.jpg" }
 ];
 
 let carrito = [];
 
-
-// MOSTRAR PRODUCTOS
-
 function mostrarProductos() {
-
   const contenedor = document.getElementById("productos");
-
-  contenedor.innerHTML = productos.map((producto, indice) => `
-
-    <div class="producto">
-
-      <img
-        src="${producto.imagen}"
-        alt="${producto.nombre}"
-      >
-
-      <h3>${producto.nombre}</h3>
-
-      <p class="precio">${producto.precio} Bs</p>
-
-      <button onclick="agregarCarrito(${indice})">
-        Agregar al carrito 🛒
-      </button>
-
-    </div>
-
-  `).join("");
-
+  contenedor.innerHTML = "";
+  productos.forEach((p, i) => {
+    contenedor.innerHTML += `
+      <div class="producto">
+        <img src="${p.imagen}" alt="${p.nombre}" style="width:100%; height:140px; object-fit:cover; border-radius:12px;">
+        <h3>${p.nombre}</h3>
+        <p>${p.precio} Bs</p>
+        <button onclick="agregarAlCarrito(${i})">Agregar 🛒</button>
+      </div>
+    `;
+  });
 }
 
-
-// AGREGAR AL CARRITO
-
-function agregarCarrito(indice) {
-
-  const producto = productos[indice];
-
-  const encontrado = carrito.find(
-    p => p.nombre === producto.nombre
-  );
-
-  if (encontrado) {
-
-    encontrado.cantidad++;
-
-  } else {
-
-    carrito.push({
-      ...producto,
-      cantidad: 1
-    });
-
-  }
-
+function agregarAlCarrito(i) {
+  carrito.push(productos[i]);
   mostrarCarrito();
-
+  document.getElementById("carrito").scrollIntoView({ behavior: "smooth" });
 }
-
-
-// MOSTRAR CARRITO
 
 function mostrarCarrito() {
-
   const lista = document.getElementById("lista-carrito");
-
+  const totalSpan = document.getElementById("total");
   if (carrito.length === 0) {
-
     lista.innerHTML = "Tu carrito está vacío.";
-
-  } else {
-
-    lista.innerHTML = carrito.map((producto, indice) => `
-
-      <div class="item-carrito">
-
-        <h3>${producto.nombre}</h3>
-
-        <p>Precio: ${producto.precio} Bs</p>
-
-        <p>Cantidad: ${producto.cantidad}</p>
-
-        <p>
-          Subtotal:
-          ${producto.precio * producto.cantidad} Bs
-        </p>
-
-        <button onclick="cambiarCantidad(${indice}, -1)">
-          −
-        </button>
-
-        <button onclick="cambiarCantidad(${indice}, 1)">
-          +
-        </button>
-
-        <button onclick="eliminarProducto(${indice})">
-          Eliminar
-        </button>
-
-      </div>
-
-    `).join("");
-
+    totalSpan.textContent = "0";
+    return;
   }
-
-  const total = carrito.reduce(
-    (suma, producto) =>
-      suma + producto.precio * producto.cantidad,
-    0
-  );
-
-  document.getElementById("total").textContent = total;
-
+  let total = 0;
+  let html = "<ul>";
+  carrito.forEach((p) => {
+    total += p.precio;
+    html += `<li>${p.nombre} - ${p.precio} Bs</li>`;
+  });
+  html += "</ul>";
+  lista.innerHTML = html;
+  totalSpan.textContent = total;
 }
-
-
-// CAMBIAR CANTIDAD
-
-function cambiarCantidad(indice, cambio) {
-
-  carrito[indice].cantidad += cambio;
-
-  if (carrito[indice].cantidad <= 0) {
-
-    carrito.splice(indice, 1);
-
-  }
-
-  mostrarCarrito();
-
-}
-
-
-// ELIMINAR PRODUCTO
-
-function eliminarProducto(indice) {
-
-  carrito.splice(indice, 1);
-
-  mostrarCarrito();
-
-}
-
-
-// VACIAR CARRITO
 
 function vaciarCarrito() {
-
   carrito = [];
-
   mostrarCarrito();
-
 }
 
-
-// REALIZAR PEDIDO POR WHATSAPP
-
-function realizarPedido() {
-
+function hacerPedido() {
   if (carrito.length === 0) {
-
-    alert("Primero agrega productos a tu carrito.");
-
+    alert("Tu carrito está vacío, agrega algo dulce primero 💗");
     return;
-
   }
-
-  let mensaje =
-    "Hola, Dulce Capricho. Quiero realizar este pedido:\n\n";
-
-  carrito.forEach(producto => {
-
-    mensaje +=
-      producto.nombre +
-      " x " +
-      producto.cantidad +
-      " = " +
-      (producto.precio * producto.cantidad) +
-      " Bs\n";
-
-  });
-
-  const total = carrito.reduce(
-    (suma, producto) =>
-      suma + producto.precio * producto.cantidad,
-    0
-  );
-
-  mensaje += "\nTotal: " + total + " Bs";
-
-  // REEMPLAZAR POR TU NÚMERO DE WHATSAPP
-
-  const telefono = "59174767335";
-
-  window.open(
-    "https://wa.me/" +
-    telefono +
-    "?text=" +
-    encodeURIComponent(mensaje),
-    "_blank"
-  );
-
+  let total = carrito.reduce((sum, p) => sum + p.precio, 0);
+  let mensaje = "Hola Dulce Capricho, quiero pedir:%0A";
+  carrito.forEach(p => { mensaje += `- ${p.nombre} - ${p.precio} Bs%0A`; });
+  mensaje += `%0ATotal: ${total} Bs`;
+  window.open("https://wa.me/59174767335?text=" + mensaje, "_blank");
 }
-
-
-// INICIAR PÁGINA
 
 mostrarProductos();
-
-mostrarCarrito();
